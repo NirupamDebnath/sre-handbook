@@ -22,7 +22,7 @@ The objective is not to replace engineering judgement with an autonomous root-ca
 2. [Neural networks and model training](fundamentals/neural-networks.md)
 3. [Transformers and attention](fundamentals/transformers-attention.md)
 4. [Tokens and tokenization](fundamentals/tokens-and-tokenization.md)
-5. Embeddings — next lesson
+5. [Embeddings and vector representations](fundamentals/embeddings-and-vector-representations.md)
 
 [Open the Lesson 1–3 knowledge-check answer keys](assessments/answer-keys.md).
 
@@ -32,6 +32,7 @@ The objective is not to replace engineering judgement with an autonomous root-ca
 - [Single-neuron Python lab](labs/single-neuron.md) — runnable implementation, unit tests and instructions.
 - [Transformer flow design](labs/transformer-flow.md) — documented decoder-only generation flow.
 - [Tokenization inspection lab](labs/tokenization.md) — inspect token IDs and token bytes using Python.
+- [Semantic runbook search lab](labs/embeddings-semantic-search.md) — retrieve synthetic SRE runbooks using sentence embeddings.
 
 ## Practical project roadmap
 

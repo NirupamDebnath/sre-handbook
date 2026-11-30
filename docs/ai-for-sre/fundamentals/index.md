@@ -8,6 +8,7 @@ This section builds the foundations needed to understand modern language models 
 2. [Neural networks and model training](neural-networks.md)
 3. [Transformers and attention](transformers-attention.md)
 4. [Tokens and tokenization](tokens-and-tokenization.md)
+5. [Embeddings and vector representations](embeddings-and-vector-representations.md)
 
 ## Answer keys and labs
 
@@ -15,11 +16,12 @@ This section builds the foundations needed to understand modern language models 
 - [Single-neuron Python lab](../labs/single-neuron.md)
 - [Transformer flow design lab](../labs/transformer-flow.md)
 - [Tokenization inspection lab](../labs/tokenization.md)
+- [Semantic runbook search lab](../labs/embeddings-semantic-search.md)
 - [AI incident assistant design lab](../labs/incident-assistant-design.md)
 
 ## Coming next
 
-- Embeddings and vector representations
+- Training versus inference in LLM serving
 - Training versus inference in LLM serving
 - Hallucinations, context windows and limitations
 

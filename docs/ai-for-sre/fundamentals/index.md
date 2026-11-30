@@ -22,7 +22,6 @@ This section builds the foundations needed to understand modern language models 
 ## Coming next
 
 - Training versus inference in LLM serving
-- Training versus inference in LLM serving
 - Hallucinations, context windows and limitations
 
 ## Study approach

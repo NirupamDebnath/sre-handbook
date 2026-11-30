@@ -36,7 +36,7 @@ This tracker records lesson understanding, assessment attempts and GitHub soluti
 | — | Lesson 2 multiple-choice quiz | Answer key committed; learner attempt not submitted | No quiz score recorded |
 | — | Lesson 3 multiple-choice quiz | Answer key committed; learner attempt not submitted | No quiz score recorded |
 | 2026-11-30 | Lesson 4 tokenization written knowledge check | 3.7/4 | Correct definitions of tokens, bytes, token IDs and embeddings; strong BPE explanation. Partial credit on Kubernetes identifiers: byte-level/subword tokenizers commonly split unfamiliar strings instead of treating them as out-of-vocabulary. |
-| 2026-11-30 | Lesson 4 Python tokenization lab | Practiced; output reviewed | Shared runs: Kubernetes identifier + OOMKilled = 38 characters / 21 tokens; English incident text = 46 / 8; Latin-transliterated Bengali phrase = 17 / 5; JSON-like text = 52 / 18. Round-trip check passed for all. The Bengali run used Latin transliteration, not Bengali Unicode. The JSON output included literal backslashes before quotes, so a clean JSON rerun is recommended. |
+| 2026-11-30 | Lesson 4 Python tokenization lab | Practiced; output reviewed | Shared runs: Kubernetes identifier + OOMKilled = 38 characters / 21 tokens; English incident text = 46 / 8; Latin-transliterated Bengali phrase = 17 / 5; Bengali Unicode phrase = 16 / 6. Round-trip passed in all supplied runs. The clean JSON command was shared, but its output was not included yet. Original JSON-like run included literal backslashes before quotes, so verify using the clean command. |
 
 ## Hands-on artifact record
 
@@ -45,7 +45,7 @@ This tracker records lesson understanding, assessment attempts and GitHub soluti
 | AI incident assistant design | Artifact complete — merged to main | docs/ai-for-sre/labs/incident-assistant-design.md includes architecture, inputs, output contract, investigation flow, safety and acceptance criteria | Reference solution is available; no independent learner submission recorded |
 | Single-neuron Python implementation | Artifact complete — merged to main; 7 tests pass locally and in CI | labs/ai-for-sre/single-neuron/neuron.py, test_neuron.py, and README include implementation, tests and run instructions | Arithmetic discussed; learner execution/independent modification not yet reported |
 | Transformer architecture flow | Artifact complete — merged to main | docs/ai-for-sre/labs/transformer-flow.md includes Mermaid flow and explanation | Reference solution is available; independent learner explanation not assessed |
-| Tokenization inspection | Artifact complete — merged to main via PR #4 | Lesson page, lab guide, Python source, five unit tests, requirements and README merged in commit 8d71a5efabded644b3f9bce584877d07b6278323 | Learner ran the script against four inputs; all round-trip checks passed. Bengali Unicode and clean JSON comparison remain useful follow-up experiments. |
+| Tokenization inspection | Artifact complete — merged to main via PR #4 | Lesson page, lab guide, Python source, five unit tests, requirements and README merged in commit 8d71a5efabded644b3f9bce584877d07b6278323 | Learner ran the script against five inputs; all supplied round-trip checks passed. Bengali Unicode result: 16 characters / 6 tokens. Clean JSON comparison remains to be reviewed. |
 
 GitHub Actions for PR #4 passed: MkDocs strict build, all seven single-neuron tests and all five tokenization tests. A local clone/test run was not available in this session because the environment could not resolve github.com.
 
@@ -68,7 +68,7 @@ A hands-on artifact is complete when the required implementation and/or document
 
 ## Next actions
 
-1. Run the Bengali Unicode example (আমার সোনার বাংলা) and the clean JSON command; compare those results with the existing runs.
+1. Share the output of the clean JSON command and compare it with the earlier escaped-quote input.
 2. Review the byte-level/subword fallback behavior for unfamiliar identifiers; then explain it in your own words.
 3. Review the answer keys for Lessons 1–3, then take fresh quizzes without referring to the key.
 4. Run the single-neuron lab locally and modify the input/weights; explain the results.

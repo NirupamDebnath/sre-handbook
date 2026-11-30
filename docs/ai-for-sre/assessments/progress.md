@@ -23,10 +23,12 @@ This tracker records lesson understanding, assessment attempts and GitHub soluti
 | Multi-head attention | In progress | Concept introduced | Explain why independent learned projections can be useful |
 | Positional information | In progress | Concept introduced | Compare learned positional embeddings and RoPE at a high level |
 | Causal masking and generation | In progress | Autoregressive generation introduced; reference flow documented | Explain causal masking without the answer key |
-| Tokens and tokenization | In progress | Lesson 4 written knowledge check completed on 2026-11-30 with 3.7/4; learner reports running the Python inspection lab | Share the four token counts/output and explain the differences; correct the byte/subword fallback nuance for unfamiliar identifiers |
-| Embeddings | Not started | — | Next lesson after tokenization practice and assessment |
+| Tokens and tokenization | Practiced | Lesson 4 written knowledge check completed with 3.7/4; learner ran the Python inspection lab across five input categories and shared results | Mastery still requires independently explaining unfamiliar identifier tokenization and the implications for prompt budgeting |
+| Embeddings and vector representations | In progress | Lesson 5 introduced; local Sentence Transformers semantic runbook search lab committed on feature branch; learner assessment not yet submitted | Complete the semantic search lab and knowledge check; explain similarity scores and hybrid retrieval |
 
 ## Assessment record
+
+| 2026-11-30 | Lesson 5 embedding knowledge check | Not submitted | No score recorded |
 
 | Date | Assessment | Result | Notes |
 | --- | --- | --- | --- |
@@ -46,6 +48,7 @@ This tracker records lesson understanding, assessment attempts and GitHub soluti
 | Single-neuron Python implementation | Artifact complete — merged to main; 7 tests pass locally and in CI | labs/ai-for-sre/single-neuron/neuron.py, test_neuron.py, and README include implementation, tests and run instructions | Arithmetic discussed; learner execution/independent modification not yet reported |
 | Transformer architecture flow | Artifact complete — merged to main | docs/ai-for-sre/labs/transformer-flow.md includes Mermaid flow and explanation | Reference solution is available; independent learner explanation not assessed |
 | Tokenization inspection | Artifact complete — merged to main via PR #4 | Lesson page, lab guide, Python source, five unit tests, requirements and README merged in commit 8d71a5efabded644b3f9bce584877d07b6278323 | Learner ran the script against five input categories, including separate escaped-quote and clean JSON variants; all supplied round-trip checks passed. Clean JSON result: 42 characters / 17 tokens; escaped-quote variant: 52 / 18. |
+| Semantic runbook search | Committed on feature branch; PR validation pending | Lesson 5 page, local Sentence Transformers search script, unit tests, requirements and README added on lesson-5-embeddings-20261130 | Reference artifact only; learner has not run or independently changed the lab yet |
 
 GitHub Actions for PR #4 passed: MkDocs strict build, all seven single-neuron tests and all five tokenization tests. A local clone/test run was not available in this session because the environment could not resolve github.com.
 
@@ -68,9 +71,10 @@ A hands-on artifact is complete when the required implementation and/or document
 
 ## Next actions
 
-1. Explain why the clean JSON and escaped-quote JSON inputs produce different token sequences, accounting for their different literal characters.
-2. Continue to Lessons 1–3 fresh quizzes and then Lesson 5 on embeddings.
+1. Complete the Lesson 5 semantic runbook search lab and explain the retrieval rankings.
+2. Complete the Lesson 5 knowledge check.
+3. Review Lessons 1–3 answer keys, then take fresh quizzes without referring to the keys.
 3. Review the answer keys for Lessons 1–3, then take fresh quizzes without referring to the key.
 4. Run the single-neuron lab locally and modify the input/weights; explain the results.
 5. Explain the incident-assistant and transformer-flow designs in your own words.
-6. Move to embeddings after the tokenization practice is completed and reviewed.
+6. Complete Lesson 5 semantic runbook search lab and knowledge check.

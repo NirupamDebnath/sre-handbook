@@ -79,11 +79,13 @@ nav:
           - Neural Networks: ai-for-sre/fundamentals/neural-networks.md
           - Transformers and Attention: ai-for-sre/fundamentals/transformers-attention.md
           - Tokens and Tokenization: ai-for-sre/fundamentals/tokens-and-tokenization.md
+          - Embeddings and Vector Representations: ai-for-sre/fundamentals/embeddings-and-vector-representations.md
       - Hands-on Labs:
           - Incident Assistant Design: ai-for-sre/labs/incident-assistant-design.md
           - Single Neuron Python Lab: ai-for-sre/labs/single-neuron.md
           - Transformer Flow Design: ai-for-sre/labs/transformer-flow.md
           - Tokenization Inspection Lab: ai-for-sre/labs/tokenization.md
+          - Semantic Runbook Search Lab: ai-for-sre/labs/embeddings-semantic-search.md
       - Assessments:
           - Learning Progress: ai-for-sre/assessments/progress.md
           - Knowledge Check Answer Keys: ai-for-sre/assessments/answer-keys.md

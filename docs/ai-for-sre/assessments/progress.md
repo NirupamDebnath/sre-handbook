@@ -21,7 +21,7 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | Multi-head attention and positional information | In progress | Concepts introduced | Explain why heads and position information are useful |
 | Causal masking and generation | In progress | Autoregressive generation introduced; reference flow documented | Explain causal masking independently |
 | Tokens and tokenization | Practiced | Lesson 4 knowledge check: 3.7/4; learner ran the Python lab on five input categories and shared results | Mastery still requires an independent explanation of unfamiliar identifier tokenization and prompt-budget implications |
-| Embeddings and vector representations | In progress | Lesson 5 introduced; semantic runbook search lab, code, README and tests merged to main | Run the lab, inspect rankings, answer the knowledge check and explain hybrid retrieval |
+| Embeddings and vector representations | In progress | Lesson 5 written knowledge check completed on 2026-11-30 with 3.1/4 | Run the semantic runbook search lab, inspect top-k rankings, and explain hybrid retrieval and retrieval-versus-root-cause evidence |
 
 ## Assessment record
 
@@ -34,7 +34,7 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | — | Lesson 3 multiple-choice quiz | Not submitted | Answer key is available; no score recorded |
 | 2026-11-30 | Lesson 4 tokenization written knowledge check | 3.7/4 | Correct definitions of tokens, bytes, token IDs and embeddings; strong BPE explanation. Partial credit on the details of how unfamiliar identifiers are represented. |
 | 2026-11-30 | Lesson 4 Python tokenization lab | Practiced | Kubernetes identifier + OOMKilled = 38 characters / 21 tokens; English incident text = 46 / 8; Latin-transliterated Bengali = 17 / 5; Bengali Unicode = 16 / 6; clean JSON = 42 / 17. All supplied runs passed round-trip checks. Escaped-quote JSON-like input = 52 / 18 because it contained literal backslashes and was a different input string. |
-| 2026-11-30 | Lesson 5 embeddings knowledge check | Not submitted | No score recorded |
+| 2026-11-30 | Lesson 5 embeddings written knowledge check | 3.1/4 | Correct understanding of semantic similarity and contextual/sentence embeddings. Needs precision on token versus token ID, cosine similarity as a vector measure, and why exact keyword/metadata retrieval complements semantic retrieval. Also explain that retrieved runbooks are hypotheses to verify against current telemetry. |
 
 ## Hands-on artifact record
 
@@ -44,7 +44,7 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | Single-neuron Python implementation | Artifact complete — merged to main; 7 tests pass locally and in CI | labs/ai-for-sre/single-neuron/neuron.py, test_neuron.py and README | Arithmetic discussed; independent modification not reported |
 | Transformer architecture flow | Artifact complete — merged to main | docs/ai-for-sre/labs/transformer-flow.md | Reference solution available; independent learner explanation not assessed |
 | Tokenization inspection | Artifact complete — merged to main via PR #4 | Lesson page, lab guide, Python source, five unit tests, requirements and README | Learner ran five input categories; all supplied round-trip checks passed |
-| Semantic runbook search | Artifact complete — merged to main via PR #5 | Lesson 5 page, CPU Sentence Transformers script, nine unit tests, requirements, lab guide and README; merge commit a56183f | Reference artifact is complete; learner has not yet run or independently modified the lab |
+| Semantic runbook search | Artifact complete — merged to main via PR #5 | Lesson 5 page, CPU Sentence Transformers script, nine unit tests, requirements, lab guide and README; merge commit a56183f | Reference artifact is complete; learner knowledge check scored 3.1/4; learner has not yet run or independently modified the live model lab |
 
 GitHub Actions for PR #4 passed the strict MkDocs build, all seven single-neuron tests and all five tokenization tests. GitHub Actions for PR #5 passed the strict MkDocs build, the existing single-neuron and tokenization tests, and all nine semantic-search unit tests. The nine embeddings tests use deterministic vectors and do not download the model; live model inference remains part of the learner's lab.
 
@@ -68,7 +68,7 @@ A hands-on solution is artifact-complete when its necessary source and/or docume
 ## Next actions
 
 1. Run the Lesson 5 semantic runbook search lab and record the top three results for at least three queries.
-2. Explain why a similarity score is not a probability and why exact identifiers may require hybrid retrieval.
-3. Complete the Lesson 5 knowledge check without looking up explanations.
+2. Explain cosine similarity in terms of vector angles, not raw text, and why a score is not a probability.
+3. Explain how keyword search and metadata filters complement vector search for exact identifiers, HTTP status codes and versions.
 4. Take fresh Lesson 1–3 quizzes without referring to the answer keys.
 5. Continue to vector databases and RAG after embeddings are practiced and assessed.

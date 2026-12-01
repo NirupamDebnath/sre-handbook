@@ -13,6 +13,24 @@ This lab converts synthetic SRE runbooks and a natural-language query into sente
 
 The model has a 256 word-piece maximum sequence length by default. The lab's synthetic runbooks are short enough for this example. Long production documents need a deliberate chunking strategy.
 
+## Disk-space and CPU-only installation
+
+This lab uses CPU inference and does not require CUDA or NVIDIA GPU libraries. Install the CPU-only PyTorch wheel first. Otherwise, a default PyTorch install may select CUDA-enabled dependencies on Linux, which are unnecessary for this CPU lab and can consume substantial disk space.
+
+Check available disk space before installing:
+
+~~~bash
+df -h "$HOME" /tmp
+df -i "$HOME" /tmp
+python -m pip cache info
+~~~
+
+Optionally remove cached pip downloads and wheels (this does not uninstall installed packages):
+
+~~~bash
+python -m pip cache purge
+~~~
+
 ## Setup
 
 Use Python 3.10 or later. From the repository root:
@@ -20,14 +38,31 @@ Use Python 3.10 or later. From the repository root:
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r labs/ai-for-sre/embeddings/requirements.txt
+
+# Install CPU-only PyTorch; this lab does not need CUDA.
+python -m pip install --no-cache-dir torch \
+  --index-url https://download.pytorch.org/whl/cpu
+
+# Install the remaining pinned lab dependency.
+python -m pip install --no-cache-dir \
+  -r labs/ai-for-sre/embeddings/requirements.txt
 ~~~
 
-On Windows PowerShell:
+On Windows PowerShell, activate the environment with:
 
 ~~~powershell
 .venv\Scripts\Activate.ps1
 ~~~
+
+The CPU-only PyTorch command above is for Linux CPU installations. For other platforms, use the CPU option in the official [PyTorch installation selector](https://pytorch.org/get-started/locally/).
+
+Verify that PyTorch is installed and CUDA is not enabled:
+
+~~~bash
+python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+~~~
+
+Expected for this lab: PyTorch imports successfully and CUDA availability is False.
 
 ## Run
 

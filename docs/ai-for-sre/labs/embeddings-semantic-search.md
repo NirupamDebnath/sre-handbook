@@ -12,6 +12,22 @@ Use a local sentence embedding model to retrieve relevant synthetic SRE runbooks
 - No model API key is required.
 - Use synthetic examples only.
 
+## Check disk space first
+
+PyTorch can install GPU-specific dependencies on Linux when using the default package selection. This lab forces CPU inference, so CUDA libraries are not needed. Check free disk space before package installation:
+
+~~~bash
+df -h "$HOME" /tmp
+df -i "$HOME" /tmp
+python -m pip cache info
+~~~
+
+Optional pip cache cleanup (removes cached downloads/wheels only; it does not uninstall installed packages):
+
+~~~bash
+python -m pip cache purge
+~~~
+
 ## Setup
 
 From the repository root:
@@ -19,7 +35,14 @@ From the repository root:
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r labs/ai-for-sre/embeddings/requirements.txt
+
+# Install CPU-only PyTorch first (Linux CPU).
+python -m pip install --no-cache-dir torch \
+  --index-url https://download.pytorch.org/whl/cpu
+
+# Then install the sentence-transformers lab dependency.
+python -m pip install --no-cache-dir \
+  -r labs/ai-for-sre/embeddings/requirements.txt
 ~~~
 
 On Windows PowerShell, activate the environment with:
@@ -27,6 +50,16 @@ On Windows PowerShell, activate the environment with:
 ~~~powershell
 .venv\Scripts\Activate.ps1
 ~~~
+
+For macOS or other platforms, choose CPU in the official [PyTorch installation selector](https://pytorch.org/get-started/locally/).
+
+Verify the installation:
+
+~~~bash
+python -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+~~~
+
+For this lab on CPU, CUDA availability should be False.
 
 ## Run the search
 

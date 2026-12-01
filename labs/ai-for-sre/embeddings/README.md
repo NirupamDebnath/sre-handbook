@@ -20,9 +20,17 @@ This lab uses CPU inference and does not require CUDA or NVIDIA GPU libraries. I
 Check available disk space before installing:
 
 ~~~bash
-df -h "$HOME" /tmp
-df -i "$HOME" /tmp
+df -h / "$HOME" /tmp
+df -i / "$HOME" /tmp
 python -m pip cache info
+~~~
+
+If /tmp is a small, separate filesystem, use a temporary directory under your larger home filesystem. This does not change the permanent installation location; it only redirects temporary extraction files for these commands.
+
+~~~bash
+mkdir -p "$HOME/tmp"
+export TMPDIR="$HOME/tmp"
+df -h "$TMPDIR"
 ~~~
 
 Optionally remove cached pip downloads and wheels (this does not uninstall installed packages):
@@ -38,6 +46,10 @@ Use Python 3.10 or later. From the repository root:
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
+
+# Redirect temporary files to the larger home filesystem.
+mkdir -p "$HOME/tmp"
+export TMPDIR="$HOME/tmp"
 
 # Install CPU-only PyTorch; this lab does not need CUDA.
 python -m pip install --no-cache-dir torch \
@@ -59,10 +71,10 @@ The CPU-only PyTorch command above is for Linux CPU installations. For other pla
 Verify that PyTorch is installed and CUDA is not enabled:
 
 ~~~bash
-python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA build:', torch.version.cuda); print('CUDA available:', torch.cuda.is_available())"
 ~~~
 
-Expected for this lab: PyTorch imports successfully and CUDA availability is False.
+Expected for this lab: PyTorch imports successfully, CUDA build is None, and CUDA availability is False.
 
 ## Run
 

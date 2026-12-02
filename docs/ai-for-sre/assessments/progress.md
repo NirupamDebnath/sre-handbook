@@ -1,6 +1,6 @@
 # AI Engineering Learning Progress
 
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-02
 
 This tracker records lesson understanding, assessments and GitHub solution artifacts separately. A mentor-authored reference solution is not proof of independent learner mastery.
 
@@ -21,7 +21,7 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | Multi-head attention and positional information | In progress | Concepts introduced | Explain why heads and position information are useful |
 | Causal masking and generation | In progress | Autoregressive generation introduced; reference flow documented | Explain causal masking independently |
 | Tokens and tokenization | Practiced | Lesson 4 knowledge check: 3.7/4; learner ran the Python lab on five input categories and shared results | Mastery still requires an independent explanation of unfamiliar identifier tokenization and prompt-budget implications |
-| Embeddings and vector representations | In progress | Lesson 5 written knowledge check completed on 2026-11-30 with 3.1/4 | Run the semantic runbook search lab, inspect top-k rankings, and explain hybrid retrieval and retrieval-versus-root-cause evidence |
+| Embeddings and vector representations | Practiced | Lesson 5 written knowledge check: 3.1/4 (2026-11-30); learner successfully ran live semantic search on 2026-12-02 using all-MiniLM-L6-v2, generated 384-dimensional embeddings, indexed five synthetic runbooks and shared the top-three ranking. Learner explicitly identified cosine scores as ranking signals, not confidence probabilities. | Run additional queries; explain exact-match/metadata hybrid retrieval and verify retrieved guidance against current telemetry before treating it as an incident cause |
 
 ## Assessment record
 
@@ -35,6 +35,7 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | 2026-11-30 | Lesson 4 tokenization written knowledge check | 3.7/4 | Correct definitions of tokens, bytes, token IDs and embeddings; strong BPE explanation. Partial credit on the details of how unfamiliar identifiers are represented. |
 | 2026-11-30 | Lesson 4 Python tokenization lab | Practiced | Kubernetes identifier + OOMKilled = 38 characters / 21 tokens; English incident text = 46 / 8; Latin-transliterated Bengali = 17 / 5; Bengali Unicode = 16 / 6; clean JSON = 42 / 17. All supplied runs passed round-trip checks. Escaped-quote JSON-like input = 52 / 18 because it contained literal backslashes and was a different input string. |
 | 2026-11-30 | Lesson 5 embeddings written knowledge check | 3.1/4 | Correct understanding of semantic similarity and contextual/sentence embeddings. Needs precision on token versus token ID, cosine similarity as a vector measure, and why exact keyword/metadata retrieval complements semantic retrieval. Also explain that retrieved runbooks are hypotheses to verify against current telemetry. |
+| 2026-12-02 | Lesson 5 live semantic-search lab | Successful first live run; no numeric assessment score | Loaded sentence-transformers/all-MiniLM-L6-v2; embedding dimension 384; indexed five synthetic runbooks. Shared top three: RB-DB-001 (0.6345), RB-KAFKA-005 (0.2228), RB-MEM-002 (0.1965). Learner correctly noted that similarity scores are ranking signals, not confidence probabilities. Query text and additional query runs not yet recorded. |
 
 ## Hands-on artifact record
 
@@ -44,9 +45,9 @@ This tracker records lesson understanding, assessments and GitHub solution artif
 | Single-neuron Python implementation | Artifact complete — merged to main; 7 tests pass locally and in CI | labs/ai-for-sre/single-neuron/neuron.py, test_neuron.py and README | Arithmetic discussed; independent modification not reported |
 | Transformer architecture flow | Artifact complete — merged to main | docs/ai-for-sre/labs/transformer-flow.md | Reference solution available; independent learner explanation not assessed |
 | Tokenization inspection | Artifact complete — merged to main via PR #4 | Lesson page, lab guide, Python source, five unit tests, requirements and README | Learner ran five input categories; all supplied round-trip checks passed |
-| Semantic runbook search | Artifact complete — merged to main via PR #5 | Lesson 5 page, CPU Sentence Transformers script, nine unit tests, requirements, lab guide and README; merge commit a56183f | Reference artifact is complete; learner knowledge check scored 3.1/4; learner has not yet run or independently modified the live model lab |
+| Semantic runbook search | Artifact complete — merged to main via PR #5 | Lesson 5 page, CPU Sentence Transformers script, nine unit tests, requirements, lab guide and README; merge commit a56183f | Learner successfully ran live inference locally on 2026-12-02 and shared the top-three ranking for one query. Additional query coverage and independent code changes are not yet evidenced; no mastery claim |
 
-GitHub Actions for PR #4 passed the strict MkDocs build, all seven single-neuron tests and all five tokenization tests. GitHub Actions for PR #5 passed the strict MkDocs build, the existing single-neuron and tokenization tests, and all nine semantic-search unit tests. The nine embeddings tests use deterministic vectors and do not download the model; live model inference remains part of the learner's lab.
+GitHub Actions for PR #4 passed the strict MkDocs build, all seven single-neuron tests and all five tokenization tests. GitHub Actions for PR #5 passed the strict MkDocs build, the existing single-neuron and tokenization tests, and all nine semantic-search unit tests. The nine embeddings tests use deterministic vectors and do not download the model; live model inference is recorded separately as learner lab evidence.
 
 ## Hands-on artifact completion policy
 
@@ -67,8 +68,8 @@ A hands-on solution is artifact-complete when its necessary source and/or docume
 
 ## Next actions
 
-1. Run the Lesson 5 semantic runbook search lab and record the top three results for at least three queries.
-2. Explain cosine similarity in terms of vector angles, not raw text, and why a score is not a probability.
-3. Explain how keyword search and metadata filters complement vector search for exact identifiers, HTTP status codes and versions.
+1. Run semantic search with at least two additional queries: one phrased differently but asking about database connection saturation, and one exact-identifier query such as `RB-DB-001` or a specific HTTP status/version. Record the query text and top-three results.
+2. Explain why vector search can find paraphrases while keyword/metadata filtering is more reliable for exact runbook IDs, HTTP status codes, hostnames and versions.
+3. Explain why the retrieved DB connection-pool runbook is only an investigation lead; identify the current metrics, logs and deployment events needed to confirm or reject it as the incident cause.
 4. Take fresh Lesson 1–3 quizzes without referring to the answer keys.
 5. Continue to vector databases and RAG after embeddings are practiced and assessed.

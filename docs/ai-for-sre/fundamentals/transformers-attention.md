@@ -159,7 +159,7 @@ The transformer is a language-processing component, not a complete incident mana
 
 Review the [Transformer Flow Design lab](../labs/transformer-flow.md), which contains a Mermaid reference flow from prompt text through tokenization, decoder blocks, next-token scoring and autoregressive generation. Then explain which separate application components must connect telemetry and approved runbooks to the model.
 
-The [Lesson 3 answer key](../assessments/answer-keys.md#lesson-3--transformers-and-attention) provides the written explanations.
+The [Lesson 3 answer key](../assessments/answer-keys.md#lesson-3-transformers-and-attention) provides the written explanations.
 
 ## Further reading
 

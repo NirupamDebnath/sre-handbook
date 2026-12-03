@@ -188,7 +188,7 @@ Potential applications include anomaly detection, capacity forecasting and incid
 
 Use the [single-neuron Python lab](../labs/single-neuron.md). It includes a runnable implementation, unit tests and repeatable commands. Verify the outputs 0.690 and 0.405, then change the features or weights and explain the result. The solution demonstrates a forward pass only; it does not train a model.
 
-The [Lesson 2 answer key](../assessments/answer-keys.md#lesson-2--neural-networks-and-model-training) contains the worked calculations and knowledge-check explanations.
+The [Lesson 2 answer key](../assessments/answer-keys.md#lesson-2-neural-networks-and-model-training) contains the worked calculations and knowledge-check explanations.
 
 ## Further reading
 

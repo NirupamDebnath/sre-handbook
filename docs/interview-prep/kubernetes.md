@@ -1,12 +1,19 @@
-# Kubernetes interview bank
+# Kubernetes interview preparation
 
-1. **Pod Pending?** Read events; test requests/capacity, taints, affinity, quotas, PVC binding, and autoscaler constraints.
-2. **CrashLoopBackOff?** Inspect current/previous logs, exit code, OOM, config, probes, and dependency behavior; stop harmful restart changes.
-3. **ImagePullBackOff?** Verify exact image/tag/digest, registry access, pull credentials, DNS/network, and architecture.
-4. **DNS failure?** Test from the Pod, inspect resolver config, Service/endpoints, CoreDNS health/logs, network policy, and upstream DNS.
-5. **Readiness vs liveness?** Readiness gates traffic; liveness restarts stuck processes. A dependency check as liveness can amplify outage.
-6. **PDB trade-off?** It protects availability during voluntary disruption but may block drains/upgrades if impossible to satisfy.
-7. **HPA not scaling?** Check metric availability, targets, requests, stabilization behavior, min/max, and whether nodes can schedule replicas.
-8. **Secure a workload?** Dedicated service account/RBAC, restricted security context, image policy, network policy, secret manager, and admission controls.
-9. **Rollback failed rollout?** Pause, assess impact, undo to known good revision, validate SLI, preserve artifacts, then investigate.
-10. **API server latency?** Examine control-plane metrics/audit and client behavior, object churn/watch load, admission webhooks, and provider support path.
+A focused Kubernetes preparation track for senior SRE, platform engineering, and technical leadership interviews.
+
+The material covers cluster internals, workload lifecycle, scheduling, networking, storage, security, production troubleshooting, and Principal Engineer interview drills.
+
+## Chapters
+
+- [Architecture and API machinery](kubernetes/architecture.md)
+- [Workloads and scheduling](kubernetes/workloads-and-scheduling.md)
+- [Networking](kubernetes/networking.md)
+- [Storage](kubernetes/storage.md)
+- [Security](kubernetes/security.md)
+- [Production troubleshooting](kubernetes/troubleshooting.md)
+- [Interview drills and platform design](kubernetes/interview-drills.md)
+
+Start with architecture, then progress through workloads, networking, storage, and security. Use troubleshooting and interview drills to practise explaining mechanisms, evidence, mitigation, trade-offs, and prevention.
+
+The general Kubernetes operations material remains under [Cloud and Kubernetes](../kubernetes/index.md) in the handbook.

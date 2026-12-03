@@ -97,7 +97,15 @@ nav:
       - Overview: interview-prep/index.md
       - Linux: interview-prep/linux.md
       - AWS and EKS: interview-prep/aws.md
-      - Kubernetes: interview-prep/kubernetes.md
+      - Kubernetes:
+          - Overview: interview-prep/kubernetes.md
+          - Architecture: interview-prep/kubernetes/architecture.md
+          - Workloads and scheduling: interview-prep/kubernetes/workloads-and-scheduling.md
+          - Networking: interview-prep/kubernetes/networking.md
+          - Storage: interview-prep/kubernetes/storage.md
+          - Security: interview-prep/kubernetes/security.md
+          - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
+          - Interview drills: interview-prep/kubernetes/interview-drills.md
       - Observability: interview-prep/observability.md
       - Scenarios: interview-prep/scenario-based.md
       - Leadership: interview-prep/behavioral-and-leadership.md

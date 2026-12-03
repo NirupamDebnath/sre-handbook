@@ -106,6 +106,7 @@ nav:
           - Security: interview-prep/kubernetes/security.md
           - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
           - Interview drills: interview-prep/kubernetes/interview-drills.md
+      - Python coding: interview-prep/python-coding.md
       - Observability: interview-prep/observability.md
       - Scenarios: interview-prep/scenario-based.md
       - Leadership: interview-prep/behavioral-and-leadership.md

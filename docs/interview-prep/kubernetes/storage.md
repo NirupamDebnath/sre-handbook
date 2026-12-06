@@ -85,3 +85,37 @@ Snapshots are not a complete backup strategy by themselves. A robust strategy de
 - How do StatefulSets support stable identity, and what do they not provide?
 - How would you design backup and restore for a stateful workload?
 - How do topology-aware provisioning and scheduling interact?
+
+## 8. StatefulSet identity: guarantees and boundaries
+
+A StatefulSet gives each Pod a stable ordinal identity (`db-0`, `db-1`, `db-2`). A recreated Pod reuses its logical name and ordinal, but its Pod UID and IP can change.
+
+A governing Headless Service (referenced by `spec.serviceName`) provides per-Pod DNS names such as `db-0.db-headless.production.svc.cluster.local`. `volumeClaimTemplates` creates a distinct PVC per ordinal, such as `data-db-0`; a replacement Pod can reuse its claim subject to storage topology and attachment constraints.
+
+StatefulSet does **not** implement database replication, consensus, leader election, transaction consistency, backups, or application-level failover. Those belong to the database/application or an appropriate operator. A Headless Service has no virtual ClusterIP and does not perform Service-level load balancing. Endpoint DNS publication is normally readiness-sensitive; `publishNotReadyAddresses: true` changes this behavior and should be deliberate.
+
+## 9. Backup and restore design
+
+Start with business-approved objectives: **RPO** is maximum acceptable data loss; **RTO** is maximum acceptable service recovery time.
+
+Separate Kubernetes resource recovery from application data recovery.
+
+**Kubernetes/platform layer:** protect StatefulSets, Services, ConfigMaps, policies, RBAC, CRDs, operators, and Secrets using suitable encryption/access controls. Use GitOps and infrastructure-as-code as the declarative source of truth. Velero can back up Kubernetes resources and supported volume data; verify plugin/CSI capabilities and consistency behavior.
+
+**Application/data layer:** prefer database-native, application-consistent backups. For PostgreSQL, a base backup plus continuous WAL archiving supports point-in-time recovery (PITR). CSI snapshots can accelerate recovery but are not automatically database-consistent and do not alone provide transaction-log PITR. Coordinate multi-volume snapshots/quiescing when required.
+
+**Backup protection:** keep copies outside the production cluster and preferably in a separate account/region; encrypt in transit and at rest; use least-privilege backup/restore identities; protect keys; use immutability/Object Lock and retention controls where required; audit access and deletion.
+
+**Restore workflow:**
+1. Provision/validate target infrastructure, cluster, networking, IAM, KMS, and storage.
+2. Restore CRDs/operators and platform dependencies in a compatible order.
+3. Reconcile declarative resources from GitOps or restore the selected resource backup.
+4. Provision target PVCs/volumes or restore supported snapshots.
+5. Restore the base backup and replay transaction logs to the chosen recovery point.
+6. Validate database consistency and business invariants.
+7. Start dependent workloads, run smoke tests, then shift traffic.
+8. Record achieved RPO/RTO and recovery evidence.
+
+Prevent two independent writable primaries. Define promotion, fencing, and failback to avoid split-brain. Cross-region storage replication alone does not provide database consistency or safe application failover.
+
+**Measure recoverability:** monitor backup success and age, WAL/archive lag, restore duration, validation results, storage growth, and achieved RPO/RTO. Run isolated restore drills regularly and full regional recovery exercises periodically. A job marked `Completed` is not proof of recoverability.

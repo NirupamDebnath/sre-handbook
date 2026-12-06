@@ -106,6 +106,7 @@ nav:
           - Security: interview-prep/kubernetes/security.md
           - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
           - CLI and rollout scenarios: interview-prep/kubernetes/cli-and-rollout-scenarios.md
+          - Multi-cluster and stateful resilience: interview-prep/kubernetes/multi-cluster-and-stateful-resilience.md
           - Interview drills: interview-prep/kubernetes/interview-drills.md
       - Python coding: interview-prep/python-coding.md
       - Observability: interview-prep/observability.md

@@ -293,3 +293,201 @@ Finally, I would operate the platform as a product: documented service tiers, cl
 6. Design a regional recovery exercise for a stateful service with explicit RPO/RTO and split-brain prevention.
 7. How do you decide whether a team deserves a dedicated cluster or account?
 8. How would you measure platform success beyond cluster uptime?
+
+## 16. Architecture diagrams
+
+The diagrams below show a reference implementation, not a mandatory topology. Cluster placement, account boundaries, and network paths must be adapted to the organization's trust model, compliance obligations, scale, and recovery objectives.
+
+### 16.1 AWS organization and EKS fleet
+
+The organization separates security and shared networking concerns from workload hosting. Standard workloads share clusters only when their trust and operational requirements are compatible; higher-risk workloads receive stronger boundaries.
+
+```mermaid
+flowchart TB
+    ORG["AWS Organization"]
+    ORG --> SEC["Security / Log Archive Account"]
+    ORG --> NET["Network / Shared Services Account"]
+    ORG --> NP["Non-Production Platform Account"]
+    ORG --> PROD["Production Platform Account"]
+    ORG --> ISO["Isolated Workload Account(s)"]
+
+    SEC --> AUDIT["CloudTrail • Security Findings • Audit Archive"]
+    NET --> TGW["Transit Gateway"]
+    NET --> DNS["Route 53 Resolver / Shared DNS"]
+    NET --> EGRESS["Controlled Egress / Inspection"]
+
+    NP --> NPVPC["Non-Prod VPC"]
+    NPVPC --> NPEKS["Shared Non-Prod EKS Fleet"]
+    NPEKS --> NPN["Namespaces by Team"]
+
+    PROD --> PVPC["Production VPC"]
+    PVPC --> PEKS["Shared Production EKS Fleet"]
+    PEKS --> PN["Namespaces by compatible trust tier"]
+
+    ISO --> IVPC["Dedicated VPC"]
+    IVPC --> IEKS["Dedicated EKS Cluster"]
+    IEKS --> IWS["Sensitive / High-Criticality Workloads"]
+
+    TGW -. approved connectivity .-> NPVPC
+    TGW -. approved connectivity .-> PVPC
+    TGW -. isolated routes .-> IVPC
+    EGRESS -. governed outbound paths .-> NPVPC
+    EGRESS -. governed outbound paths .-> PVPC
+```
+
+**Design notes**
+
+- AWS accounts are the stronger boundary for IAM, billing, and account-level guardrails; clusters separate Kubernetes control planes and failure domains.
+- Namespaces provide useful workload organization and policy scope, but do not replace account or cluster isolation where the threat model requires it.
+- Transit Gateway connectivity is explicit and route-controlled. Do not assume every VPC or tenant should communicate with every other tenant.
+- Security and audit collection should remain independent of the lifecycle of an individual workload cluster.
+
+### 16.2 Tenant isolation inside a shared EKS cluster
+
+A shared cluster is appropriate only for tenants that can safely share its control plane and underlying infrastructure failure domain. Enforce multiple independent controls rather than relying on namespaces alone.
+
+```mermaid
+flowchart TB
+    IDP["Federated Workforce Identity"] --> RBAC["Team-scoped Kubernetes RBAC"]
+    DEV["Developer / CI Identity"] --> GIT["Protected Git Repository"]
+    GIT --> GITOPS["Argo CD / GitOps Controller"]
+    GITOPS --> API["EKS API Server"]
+
+    subgraph CLUSTER["Shared EKS Cluster — compatible trust tier"]
+      API --> ADMISSION["Admission Policy<br/>Pod Security • Kyverno / Gatekeeper"]
+      ADMISSION --> NSA["Team A Namespace"]
+      ADMISSION --> NSB["Team B Namespace"]
+
+      NSA --> A["Team A Pods"]
+      NSB --> B["Team B Pods"]
+
+      A --- AID["Team A Service Account"]
+      B --- BID["Team B Service Account"]
+      AID --> IRSA["EKS Pod Identity / IRSA"]
+      BID --> IRSA
+
+      NP["Default-deny NetworkPolicy"] -. scopes .-> NSA
+      NP -. scopes .-> NSB
+      QUOTA["ResourceQuota / LimitRange"] -. scopes .-> NSA
+      QUOTA -. scopes .-> NSB
+    end
+
+    IRSA --> IAM["Least-privilege IAM Roles"]
+    IAM --> AWS["Approved AWS APIs"]
+    SEC["Secrets Manager + KMS"] --> CSI["Secrets Store CSI / External Secrets"]
+    CSI --> A
+    CSI --> B
+    OBS["Metrics • Logs • Traces • Audit"] -. collects .-> A
+    OBS -. collects .-> B
+```
+
+**Control mapping**
+
+| Control | Primary purpose | Important limitation |
+|---|---|---|
+| RBAC | Restrict Kubernetes API actions | Does not restrict Pod-to-Pod traffic by itself |
+| Admission / Pod Security | Reject unsafe workload specifications | Does not replace runtime controls |
+| NetworkPolicy | Restrict Pod network communication | Requires an enforcing CNI/policy implementation |
+| Pod Identity / IRSA | Scope AWS permissions to workload identity | IAM policy and trust conditions must still be least privilege |
+| Quotas and limits | Bound tenant resource consumption | Do not guarantee capacity exists |
+| Secrets integration | Centralize secret lifecycle and access | Application and platform access paths still need auditing |
+
+### 16.3 North-south, east-west, and egress traffic
+
+Ingress, in-cluster service traffic, cross-cluster communication, and outbound access are separate paths. A service mesh can provide identity and traffic policy, but it does not create missing VPC routes or firewall permissions.
+
+```mermaid
+flowchart LR
+    USER["External Client"] --> WAF["WAF / Public Edge"]
+    WAF --> ALB["ALB or NLB"]
+    ALB --> GW["Ingress / Gateway"]
+    GW --> SVC["Kubernetes Service"]
+    SVC --> POD["Application Pod"]
+
+    POD --> DNS["CoreDNS / NodeLocal DNS"]
+    POD --> DEP["In-cluster Dependency"]
+
+    POD --> EGRESS["Egress Gateway / Proxy"]
+    EGRESS --> NAT["NAT or Central Egress VPC"]
+    NAT --> EXT["Approved External API"]
+
+    POD --> MESH["Mesh Identity + mTLS"]
+    MESH --> EAST["East-West Gateway"]
+    EAST --> ROUTE["TGW / VPC Peering / Private Connectivity"]
+    ROUTE --> REMOTE["Remote Cluster Service"]
+
+    POD --> AWSVPCE["VPC Endpoint / PrivateLink"]
+    AWSVPCE --> AWSAPI["Approved AWS Service"]
+```
+
+**Troubleshooting sequence**
+
+1. Confirm DNS resolution and the destination address.
+2. Confirm the source and destination Pods, nodes, namespaces, and endpoint readiness.
+3. Check NetworkPolicy, security groups, NACLs, and host firewall rules at their respective layers.
+4. Validate forward and return routes, including Transit Gateway route tables and CIDR overlap.
+5. Check ingress/gateway listeners, target health, service endpoints, and mesh authorization/mTLS.
+6. Inspect NAT, proxy, VPC endpoint, and upstream service health for egress failures.
+7. Use flow logs, packet captures, CNI observability, and application traces to identify the failing hop.
+
+### 16.4 Secure GitOps delivery path
+
+The build pipeline produces an immutable, verifiable artifact. GitOps reconciles approved desired state; admission policy provides a final enforcement point before workloads are accepted.
+
+```mermaid
+flowchart LR
+    DEV["Developer Commit"] --> REVIEW["Pull Request / Review"]
+    REVIEW --> CI["CI: Tests • SAST • Dependency / Secret Scan"]
+    CI --> BUILD["Build Image"]
+    BUILD --> SBOM["SBOM + Vulnerability Scan"]
+    SBOM --> SIGN["Sign Image + Provenance"]
+    SIGN --> ECR["Amazon ECR<br/>Immutable Digest"]
+    REVIEW --> CONFIG["Deployment Config in Git"]
+    CONFIG --> ARGO["Argo CD Reconciliation"]
+    ECR --> VERIFY["Admission: Registry / Signature / Policy"]
+    ARGO --> VERIFY
+    VERIFY --> DEPLOY["Deploy to EKS"]
+    DEPLOY --> HEALTH["Health + SLO Analysis"]
+    HEALTH --> PROMOTE["Promote / Continue Rollout"]
+    HEALTH --> STOP["Pause / Roll Back Workload"]
+```
+
+**Trust boundaries**
+
+- CI may build and publish artifacts, but should not receive broad standing cluster-admin credentials.
+- Production deployment changes require protected review and auditable promotion.
+- Deploy by immutable image digest, not a mutable tag.
+- Admission verifies artifact and workload policy at deployment time; pipeline checks alone are not sufficient.
+- Rollback of an application release does not automatically reverse database schema or external side effects.
+
+### 16.5 Regional disaster recovery sequence
+
+Recover the platform and application data as separate but coordinated concerns. The recovery plan must include dependencies beyond Kubernetes, and the former primary must be fenced before promoting a replacement to avoid split-brain.
+
+```mermaid
+flowchart TB
+    PRIMARY["Primary Region"] --> BACKUP["Cross-account / Cross-region Backups"]
+    PRIMARY --> GIT["GitOps + IaC Source of Truth"]
+    BACKUP --> DR["DR Region"]
+    GIT --> DR
+    DR --> INFRA["Provision VPC, IAM, KMS, EKS"]
+    INFRA --> PLATFORM["Restore Add-ons, CRDs, Operators"]
+    PLATFORM --> DATA["Restore Volumes / Database PITR"]
+    DATA --> VALIDATE["Validate Integrity and Business Invariants"]
+    VALIDATE --> WORKLOADS["Start Workloads in Dependency Order"]
+    WORKLOADS --> TEST["Validate SLOs, DNS, Ingress, Dependencies"]
+    TEST --> CUTOVER["Controlled DNS / Traffic Cutover"]
+
+    INCIDENT["Declare DR Incident"] --> FENCE["Fence Old Primary / Prevent Split-Brain"]
+    FENCE --> DR
+    CUTOVER --> MONITOR["Monitor Recovery and Record Actual RPO / RTO"]
+```
+
+**Recovery gates**
+
+- Confirm the selected recovery point and the business-approved RPO/RTO.
+- Fence or otherwise prevent writes from the previous primary before promoting the recovery environment.
+- Restore identity, KMS access, networking, DNS, registries, and external dependencies—not just Kubernetes objects.
+- Validate database consistency and business invariants before routing production traffic.
+- Record achieved recovery time and data loss, then run a controlled failback plan.
+

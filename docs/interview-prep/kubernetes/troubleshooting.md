@@ -140,3 +140,46 @@ For a troubleshooting question, answer in this order:
 5. Explain prevention and observability improvements.
 
 This demonstrates disciplined incident leadership rather than command memorization.
+
+## 8. Intermittent CoreDNS failures: evidence-led decision tree
+
+First classify the symptom: timeout versus `SERVFAIL` versus `NXDOMAIN`; internal versus external names; all clients versus particular Pods/nodes; UDP versus TCP; and time/load correlation.
+
+From an affected Pod:
+
+```bash
+cat /etc/resolv.conf
+nslookup kubernetes.default.svc.cluster.local
+nslookup example.com
+dig @<cluster-dns-ip> kubernetes.default.svc.cluster.local A +time=2 +tries=1
+dig @<cluster-dns-ip> example.com A +time=2 +tries=1
+```
+
+Inspect DNS components:
+
+```bash
+kubectl -n kube-system get pods -l k8s-app=kube-dns -o wide
+kubectl -n kube-system get svc kube-dns
+kubectl -n kube-system get endpointslice -l kubernetes.io/service-name=kube-dns
+kubectl -n kube-system logs -l k8s-app=kube-dns --all-containers --since=30m
+kubectl top pods -n kube-system
+kubectl -n kube-system get configmap coredns -o yaml
+```
+
+Compare queries to the kube-dns Service IP with queries to individual CoreDNS Pod IPs, from clients on multiple nodes.
+
+Interpretation:
+- Internal and external names both fail: inspect resolver, DNS Service/endpoints, CoreDNS, and Pod-to-DNS network path.
+- Internal succeeds but external fails: inspect `forward` configuration and upstream resolver reachability/latency.
+- Pod-IP query succeeds but Service-IP query fails: inspect kube-proxy or eBPF Service handling.
+- Only clients on one node fail: inspect that node's CNI, routes, firewall, conntrack, and NodeLocal DNSCache if present.
+- Failures correlate with load: inspect QPS, latency, CPU throttling, memory/OOM, replica distribution, and query amplification.
+- Preserve response codes; `SERVFAIL` and `NXDOMAIN` are not timeouts.
+
+Useful metrics (availability depends on CoreDNS version/plugins): `coredns_dns_requests_total`, `coredns_dns_responses_total`, `coredns_dns_request_duration_seconds`, `coredns_forward_requests_total`, `coredns_forward_request_duration_seconds`, and `coredns_forward_healthcheck_failure_total`.
+
+Investigate resolver search paths and `ndots`: a high threshold can cause an external name to generate several search-domain queries before the absolute lookup, amplifying QPS. Also inspect UDP/TCP 53 policy/firewall behavior, upstream health, forwarding loops (including node stub resolvers), and MTU/large-response issues.
+
+Mitigate based on evidence: add CoreDNS capacity if saturated, reduce avoidable query amplification, use NodeLocal DNSCache where appropriate, repair upstream connectivity, or correct node/dataplane policy. Avoid treating a blind CoreDNS restart as root-cause resolution.
+
+Interview answer structure: scope -> reproduce/classify response -> compare Service and Pod IP paths -> inspect CoreDNS capacity/logs/forwarding -> isolate node/network/upstream -> mitigate -> validate success rate and P95/P99 latency.

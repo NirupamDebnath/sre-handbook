@@ -161,3 +161,49 @@ Do not assume a service mesh alone provides network reachability between cluster
 - How would you debug intermittent CoreDNS failures?
 - How do NetworkPolicy, security groups, and Istio authorization differ?
 - What must be designed for cross-cluster service connectivity?
+
+## 11. Service objects and usable endpoints
+
+A Service and its backends are separate resources. A Service can have a ClusterIP and resolve through DNS while having no usable endpoints.
+
+Common causes: selector/Pod-label mismatch; no matching Pods or zero replicas; Pods not Ready; terminating endpoints; or a selectorless Service whose EndpointSlices are not managed separately.
+
+```bash
+kubectl describe svc <service> -n <namespace>
+kubectl get pods -n <namespace> --show-labels
+kubectl get endpointslice -n <namespace> -l kubernetes.io/service-name=<service> -o yaml
+kubectl get endpoints <service> -n <namespace>
+```
+
+Prefer EndpointSlices for current troubleshooting. Inspect addresses and `ready`, `serving`, and `terminating` conditions where present. `Running` does not mean `Ready`. If endpoints exist but traffic fails, inspect targetPort/listener, NetworkPolicy, CNI routing, Service dataplane, security groups, and return path.
+
+## 12. kube-proxy replacement with eBPF
+
+Traditionally, kube-proxy watches Services and EndpointSlices and programs node-level forwarding rules (iptables or IPVS). It is generally not a userspace proxy for every packet; the kernel executes the programmed rules.
+
+With a kube-proxy-replacement dataplane such as Cilium, the agent watches Service state and maintains BPF maps. eBPF programs at supported hooks perform service lookup, backend selection, translation, and forwarding. Depending on configuration, socket-level load balancing can translate ClusterIP during `connect()`, while TC/XDP paths handle packet-level or accelerated dataplane work.
+
+Potential benefits include integrated policy/dataplane and visibility; performance depends on workload and configuration. Validate kernel/CNI compatibility, routing mode, BPF map capacity, source-IP/SNAT/DSR behavior, Service types, and service-mesh interactions. Plan migration and rollback; do not remove kube-proxy until replacement coverage is proven.
+
+Useful Cilium checks (installation-dependent):
+
+```bash
+cilium status
+cilium connectivity test
+hubble observe
+```
+
+## 13. Cross-cluster service connectivity
+
+Design network reachability and service discovery separately. A service mesh does not create underlying network routes.
+
+1. Network topology: routable Pod CIDRs or separate networks with gateways; avoid CIDR overlap; validate forward/return routes, MTU, firewalls, and cloud controls.
+2. Service discovery: MCS API implementation, Istio multicluster discovery, DNS federation, or global load balancing. An MCS ServiceExport alone does not create VPC routes.
+3. Traffic management: local-first/global balancing, active-active/active-passive, health-based failover, connection draining, bounded retries, timeouts, and circuit breakers.
+4. Identity/security: workload identity, trust domains, certificate rotation, mTLS, authorization, and least-privilege network paths.
+5. Resilience: cluster/gateway/region loss, network partition, stale discovery, failback, and retry amplification.
+6. Observability/lifecycle: trace context and telemetry labels by cluster/region; automate onboarding, endpoint cleanup, trust distribution, upgrades, and decommissioning.
+
+Technology roles differ: Transit Gateway/VPC peering/VPN provide network connectivity; Cilium provides CNI/dataplane capabilities; MCS or Istio provides service discovery semantics; Istio can provide workload identity, mTLS, and traffic management; global DNS/load balancers provide global entry-point decisions.
+
+Interview prompt: trace a request from Cluster A to Cluster B, including DNS, routing/gateway, mTLS identity, endpoint selection, return path, and failure behavior.

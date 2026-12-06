@@ -13,8 +13,9 @@ The material covers cluster internals, workload lifecycle, scheduling, networkin
 - [Security](kubernetes/security.md)
 - [Production troubleshooting](kubernetes/troubleshooting.md)
 - [CLI reference and rollout troubleshooting](kubernetes/cli-and-rollout-scenarios.md)
+- [Multi-cluster and stateful resilience](kubernetes/multi-cluster-and-stateful-resilience.md)
 - [Interview drills and platform design](kubernetes/interview-drills.md)
 
-Start with architecture, then progress through workloads, networking, storage, and security. Use troubleshooting, the CLI reference, and interview drills to practise explaining mechanisms, evidence, mitigation, trade-offs, and prevention.
+Start with architecture, then progress through workloads, networking, storage, and security. Use troubleshooting, the CLI reference, the multi-cluster/stateful resilience chapter, and interview drills to practise explaining mechanisms, evidence, mitigation, trade-offs, and prevention.
 
 The general Kubernetes operations material remains under [Cloud and Kubernetes](../kubernetes/index.md) in the handbook.

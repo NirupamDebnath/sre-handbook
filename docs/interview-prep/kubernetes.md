@@ -2,7 +2,7 @@
 
 A focused Kubernetes preparation track for senior SRE, platform engineering, and technical leadership interviews.
 
-The material covers cluster internals, workload lifecycle, scheduling, networking, storage, security, production troubleshooting, and Principal Engineer interview drills.
+The material covers cluster internals, workload lifecycle, scheduling, networking, storage, security, production troubleshooting, command-line diagnostics, rollout safety, and Principal Engineer interview drills.
 
 ## Chapters
 
@@ -12,8 +12,9 @@ The material covers cluster internals, workload lifecycle, scheduling, networkin
 - [Storage](kubernetes/storage.md)
 - [Security](kubernetes/security.md)
 - [Production troubleshooting](kubernetes/troubleshooting.md)
+- [CLI reference and rollout troubleshooting](kubernetes/cli-and-rollout-scenarios.md)
 - [Interview drills and platform design](kubernetes/interview-drills.md)
 
-Start with architecture, then progress through workloads, networking, storage, and security. Use troubleshooting and interview drills to practise explaining mechanisms, evidence, mitigation, trade-offs, and prevention.
+Start with architecture, then progress through workloads, networking, storage, and security. Use troubleshooting, the CLI reference, and interview drills to practise explaining mechanisms, evidence, mitigation, trade-offs, and prevention.
 
 The general Kubernetes operations material remains under [Cloud and Kubernetes](../kubernetes/index.md) in the handbook.

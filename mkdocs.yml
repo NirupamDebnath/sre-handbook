@@ -105,6 +105,7 @@ nav:
           - Storage: interview-prep/kubernetes/storage.md
           - Security: interview-prep/kubernetes/security.md
           - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
+          - CLI and rollout scenarios: interview-prep/kubernetes/cli-and-rollout-scenarios.md
           - Interview drills: interview-prep/kubernetes/interview-drills.md
       - Python coding: interview-prep/python-coding.md
       - Observability: interview-prep/observability.md

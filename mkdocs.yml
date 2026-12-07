@@ -90,13 +90,17 @@ nav:
           - Learning Progress: ai-for-sre/assessments/progress.md
           - Knowledge Check Answer Keys: ai-for-sre/assessments/answer-keys.md
   - Architecture:
-      - System design: system-design/index.md
+      - System design:
+          - Overview: system-design/index.md
+          - BookMyShow high-demand ticketing: system-design/bookmyshow-ticketing.md
       - Platform engineering: platform-engineering/index.md
   - Hands-on labs: hands-on-labs/index.md
   - Interview preparation:
       - Overview: interview-prep/index.md
       - Linux: interview-prep/linux.md
-      - AWS and EKS: interview-prep/aws.md
+      - AWS and EKS:
+          - Overview: interview-prep/aws.md
+          - Production operations and incident scenarios: interview-prep/eks-production-scenarios.md
       - Kubernetes:
           - Overview: interview-prep/kubernetes.md
           - Architecture: interview-prep/kubernetes/architecture.md

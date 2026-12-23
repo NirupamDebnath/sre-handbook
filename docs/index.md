@@ -12,7 +12,7 @@ This is a personal learning and interview-preparation site for senior SRE and pl
 | Production debugging | [Linux](linux/index.md) → [Networking](networking/index.md) | Gather evidence without guessing. |
 | Cloud-native operations | [Kubernetes](kubernetes/index.md) → [EKS](eks/index.md) | Operate workloads, identity, networking, and upgrades. |
 | Delivery and platforms | [CI/CD](cicd/index.md) → [GitOps](gitops/index.md) | Ship safely with controlled blast radius. |
-| Interview practice | [Scenarios](interview-prep/scenario-based.md) | Communicate triage and trade-offs clearly. |
+| Lead SRE interview track | [Start learning](interview-prep/index.md) | Prepare for architecture, reliability leadership and production troubleshooting. |
 
 ## Featured guides
 
@@ -20,6 +20,7 @@ This is a personal learning and interview-preparation site for senior SRE and pl
 - [Kubernetes operations](kubernetes/index.md) — scheduling, rollout safety, and systematic failure analysis.
 - [Observability](observability/index.md) — connect metrics, logs, and traces during an incident.
 - [Hands-on labs](hands-on-labs/index.md) — local-first exercises with validation and cleanup.
+- [Lead SRE interview preparation](interview-prep/index.md) — structured learning path, architecture references and interview drills.
 
 ## How to use this handbook
 

@@ -4,44 +4,9 @@ This is a reference pattern, not a universal blueprint. Confirm scale, security,
 
 ## Logical architecture
 
-```mermaid
-flowchart TB
-  U[Customers / mobile / web] --> DNS[Route 53]
-  DNS --> EDGE[CloudFront / AWS WAF]
-  EDGE --> ALB[Application Load Balancer]
-  subgraph VPC[Application VPC across 3 Availability Zones]
-    subgraph A[AZ-a]
-      N1[Private nodes / Karpenter]
-      P1[Pods]
-      N1 --> P1
-    end
-    subgraph B[AZ-b]
-      N2[Private nodes / Karpenter]
-      P2[Pods]
-      N2 --> P2
-    end
-    subgraph C[AZ-c]
-      N3[Private nodes / Karpenter]
-      P3[Pods]
-      N3 --> P3
-    end
-    ALB --> ING[Ingress / Gateway]
-    ING --> SVC[Kubernetes Service]
-    SVC --> P1
-    SVC --> P2
-    SVC --> P3
-    P1 --> DB[(Managed database)]
-    P2 --> CACHE[(Cache)]
-    P3 --> QUEUE[(Queue / event bus)]
-  end
-  EKS[EKS managed control plane] -. manages .-> N1
-  EKS -. manages .-> N2
-  EKS -. manages .-> N3
-  OBS[Metrics / logs / traces] --- P1
-  OBS --- P2
-  OBS --- P3
-  IAM[IAM workload identity / Secrets Manager] --> P1
-```
+![Production Amazon EKS reference architecture](../../assets/interview-prep/eks-production-architecture.svg)
+
+_Figure: Multi-AZ EKS platform with edge routing, private worker capacity, workload services, managed dependencies and platform controls._
 
 ## Design dimensions
 

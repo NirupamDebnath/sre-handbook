@@ -2,20 +2,9 @@
 
 ## Reference pipeline
 
-```mermaid
-flowchart LR
-  APP[Applications / SDKs] --> OTEL[OpenTelemetry SDKs]
-  NODE[Node / host agents] --> COL[OpenTelemetry Collector]
-  OTEL --> COL
-  COL --> PROC[Batch / filter / redact / enrich / sample]
-  PROC --> MET[Metrics: Prometheus / Datadog]
-  PROC --> LOG[Logs: Loki / OpenSearch / Datadog]
-  PROC --> TRACE[Traces: Tempo / Jaeger / Datadog]
-  MET --> DASH[Dashboards and SLOs]
-  LOG --> DASH
-  TRACE --> DASH
-  DASH --> ALERT[Alert routing / incident platform]
-```
+![Metrics, logs and traces observability pipeline](../../assets/interview-prep/observability-pipeline.svg)
+
+_Figure: OpenTelemetry instrumentation and collection feeding metrics, logs, traces, SLO dashboards and incident alerting._
 
 The Collector is a processing/routing layer, not a substitute for instrumentation or ownership. Design for collector availability, queueing, backpressure, memory limits, retry behavior and telemetry-loss visibility.
 

@@ -4,29 +4,9 @@
 
 Treat this as a generic retail platform design exercise, not a claim about Under Armour's internal systems. Clarify peak traffic, regions, SLO, checkout consistency, payment semantics, inventory correctness, RTO/RPO and data residency.
 
-```mermaid
-flowchart TB
-  USER[Web / mobile customers] --> EDGE[DNS / CDN / WAF]
-  EDGE --> API[API gateway / ingress]
-  API --> CAT[Catalogue and search]
-  API --> CART[Cart]
-  API --> CHECK[Checkout orchestration]
-  CHECK --> INV[Inventory reservation]
-  CHECK --> PAY[Payment provider adapter]
-  CHECK --> ORD[Order service]
-  CAT --> CACHE[(Cache / search index)]
-  CAT --> PRODUCT[(Product database)]
-  CART --> CARTDB[(Cart store)]
-  INV --> INVDB[(Inventory database)]
-  ORD --> ORDERDB[(Order database)]
-  ORD --> BUS[Event bus]
-  BUS --> NOTIFY[Notifications]
-  BUS --> ANALYTICS[Analytics platform]
-  API -. telemetry .-> OBS[Metrics / logs / traces / SLOs]
-  CHECK -. telemetry .-> OBS
-  INV -. telemetry .-> OBS
-  PAY -. telemetry .-> OBS
-```
+![Digital commerce platform reference architecture](../assets/interview-prep/digital-commerce-platform.svg)
+
+_Figure: Generic retail domains and their data stores, asynchronous events and cross-cutting reliability controls._
 
 ## Important decisions
 

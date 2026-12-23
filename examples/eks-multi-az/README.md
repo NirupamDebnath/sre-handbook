@@ -43,18 +43,27 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ~~~
 
-For shared use, configure an S3 backend bucket before init. backend.s3.hcl.example shows native S3 state locking with use_lockfile = true:
+For shared/team use, configure an S3 backend bucket before the first init. The backend.s3.hcl.example file is a partial backend configuration; because Terraform cannot switch backends by variable, add this block inside the terraform block in versions.tf:
+
+~~~hcl
+backend "s3" {}
+~~~
+
+Then copy and edit the example backend file and initialize:
 
 ~~~bash
+cp backend.s3.hcl.example backend.s3.hcl
 terraform init -backend-config=backend.s3.hcl
 ~~~
+
+For a disposable local learning environment, omit the backend block and use local state. Do not use local state for a shared production deployment.
 
 ## Configure access and apply Karpenter capacity
 
 Run from a host that can reach the private endpoint:
 
 ~~~bash
-aws eks update-kubeconfig --name reliable-eks --region ap-south-1
+aws eks update-kubeconfig --name <cluster-name> --region <region>
 kubectl get nodes -o wide
 kubectl get pods -A
 

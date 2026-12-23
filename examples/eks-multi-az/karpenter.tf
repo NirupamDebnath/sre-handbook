@@ -29,14 +29,16 @@ resource "helm_release" "karpenter" {
 
   values = [yamlencode({
     replicas = 3
-    nodeSelector = { "karpenter.sh/controller" = "true" }
+    nodeSelector = {
+      "karpenter.sh/controller" = "true"
+      "kubernetes.io/os"         = "linux"
+    }
     settings = {
       clusterName       = module.eks.cluster_name
       clusterEndpoint   = module.eks.cluster_endpoint
       interruptionQueue = module.karpenter.queue_name
       enableZonalShift  = true
     }
-    webhook = { enabled = false }
     controller = {
       resources = {
         requests = { cpu = "1", memory = "1Gi" }

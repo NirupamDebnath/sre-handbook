@@ -589,6 +589,6 @@ A strong answer should cover:
 - [Argo CD Application specification](https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/)
 - [Argo CD Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/)
 - [Argo CD automated sync](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
-- [Argo CD high availability](https://argo-cd.readthedocs.io/en/stable/operator-manual/高availability/)
+- [Argo CD high availability](https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/)
 - [Argo Helm chart](https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd)
 - [Kubernetes deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

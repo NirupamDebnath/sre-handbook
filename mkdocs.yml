@@ -120,6 +120,7 @@ nav:
               - Architecture: interview-prep/kubernetes/architecture.md
               - Workloads and scheduling: interview-prep/kubernetes/workloads-and-scheduling.md
               - Networking: interview-prep/kubernetes/networking.md
+              - Ingress, load balancers and Istio traffic paths: interview-prep/kubernetes/ingress-load-balancer-istio-traffic-paths.md
               - Storage: interview-prep/kubernetes/storage.md
               - Security: interview-prep/kubernetes/security.md
               - Troubleshooting: interview-prep/kubernetes/troubleshooting.md

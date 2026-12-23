@@ -15,6 +15,10 @@ This track is tailored to senior/lead SRE interviews: architecture ownership, pr
 9. [Python and SRE automation](python-sre-automation.md)
 10. [Lead-level system design and interview drills](lead-sre-system-design.md)
 
+## Architecture diagrams
+
+Production EKS, observability and digital-commerce architecture use static SVG diagrams for full-page legibility. Smaller process flows remain Mermaid so they stay readable inline and easy to edit.
+
 ## Existing topic banks
 
 - [Kubernetes fundamentals](kubernetes.md)

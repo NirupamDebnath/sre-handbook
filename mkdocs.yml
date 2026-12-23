@@ -96,39 +96,39 @@ nav:
       - Platform engineering: platform-engineering/index.md
   - Hands-on labs: hands-on-labs/index.md
   - Interview preparation:
-      - Overview: interview-prep/index.md
-      - Lead SRE track:
+      - Start here: interview-prep/index.md
+      - Lead SRE learning track:
           - Roadmap: interview-prep/lead-sre-roadmap.md
           - SRE operating model: interview-prep/sre-operating-model.md
-          - Production EKS architecture: interview-prep/architecture/eks-reference-architecture.md
+          - EKS production architecture: interview-prep/architecture/eks-reference-architecture.md
           - Distributed systems resilience: interview-prep/architecture/distributed-systems-resilience.md
           - Observability architecture: interview-prep/architecture/observability-architecture.md
-          - CI/CD and IaC: interview-prep/delivery-and-iac.md
+          - CI/CD and infrastructure as code: interview-prep/delivery-and-iac.md
           - Incident command and postmortems: interview-prep/incident-command-and-postmortems.md
           - Linux, networking and performance: interview-prep/linux-networking-performance.md
           - Python SRE automation: interview-prep/python-sre-automation.md
-          - System design and interview drills: interview-prep/lead-sre-system-design.md
+          - Lead SRE system design: interview-prep/lead-sre-system-design.md
           - Reference links: interview-prep/references.md
-      - Overview: interview-prep/index.md
-      - Linux: interview-prep/linux.md
-      - AWS and EKS:
-          - Overview: interview-prep/aws.md
-          - Production operations and incident scenarios: interview-prep/eks-production-scenarios.md
-      - Kubernetes:
-          - Overview: interview-prep/kubernetes.md
-          - Architecture: interview-prep/kubernetes/architecture.md
-          - Workloads and scheduling: interview-prep/kubernetes/workloads-and-scheduling.md
-          - Networking: interview-prep/kubernetes/networking.md
-          - Storage: interview-prep/kubernetes/storage.md
-          - Security: interview-prep/kubernetes/security.md
-          - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
-          - CLI and rollout scenarios: interview-prep/kubernetes/cli-and-rollout-scenarios.md
-          - Multi-cluster and stateful resilience: interview-prep/kubernetes/multi-cluster-and-stateful-resilience.md
-          - Interview drills: interview-prep/kubernetes/interview-drills.md
-      - Python coding: interview-prep/python-coding.md
-      - Observability: interview-prep/observability.md
-      - Scenarios: interview-prep/scenario-based.md
-      - Leadership: interview-prep/behavioral-and-leadership.md
+      - Existing technical question banks:
+          - Linux: interview-prep/linux.md
+          - AWS and EKS:
+              - AWS question bank: interview-prep/aws.md
+              - Production scenarios: interview-prep/eks-production-scenarios.md
+          - Kubernetes:
+              - Overview: interview-prep/kubernetes.md
+              - Architecture: interview-prep/kubernetes/architecture.md
+              - Workloads and scheduling: interview-prep/kubernetes/workloads-and-scheduling.md
+              - Networking: interview-prep/kubernetes/networking.md
+              - Storage: interview-prep/kubernetes/storage.md
+              - Security: interview-prep/kubernetes/security.md
+              - Troubleshooting: interview-prep/kubernetes/troubleshooting.md
+              - CLI and rollout scenarios: interview-prep/kubernetes/cli-and-rollout-scenarios.md
+              - Multi-cluster and stateful resilience: interview-prep/kubernetes/multi-cluster-and-stateful-resilience.md
+              - Interview drills: interview-prep/kubernetes/interview-drills.md
+          - Python coding: interview-prep/python-coding.md
+          - Observability: interview-prep/observability.md
+          - Scenario-based questions: interview-prep/scenario-based.md
+          - Leadership: interview-prep/behavioral-and-leadership.md
   - Reference:
       - Glossary: glossary.md
       - References: references.md

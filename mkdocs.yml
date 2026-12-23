@@ -97,6 +97,19 @@ nav:
   - Hands-on labs: hands-on-labs/index.md
   - Interview preparation:
       - Overview: interview-prep/index.md
+      - Lead SRE track:
+          - Roadmap: interview-prep/lead-sre-roadmap.md
+          - SRE operating model: interview-prep/sre-operating-model.md
+          - Production EKS architecture: interview-prep/architecture/eks-reference-architecture.md
+          - Distributed systems resilience: interview-prep/architecture/distributed-systems-resilience.md
+          - Observability architecture: interview-prep/architecture/observability-architecture.md
+          - CI/CD and IaC: interview-prep/delivery-and-iac.md
+          - Incident command and postmortems: interview-prep/incident-command-and-postmortems.md
+          - Linux, networking and performance: interview-prep/linux-networking-performance.md
+          - Python SRE automation: interview-prep/python-sre-automation.md
+          - System design and interview drills: interview-prep/lead-sre-system-design.md
+          - Reference links: interview-prep/references.md
+      - Overview: interview-prep/index.md
       - Linux: interview-prep/linux.md
       - AWS and EKS:
           - Overview: interview-prep/aws.md

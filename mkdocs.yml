@@ -105,6 +105,7 @@ nav:
           - Distributed systems resilience: interview-prep/architecture/distributed-systems-resilience.md
           - Observability architecture: interview-prep/architecture/observability-architecture.md
           - CI/CD and infrastructure as code: interview-prep/delivery-and-iac.md
+          - Argo CD integration and troubleshooting: interview-prep/argocd-kubernetes-integration-and-troubleshooting.md
           - Incident command and postmortems: interview-prep/incident-command-and-postmortems.md
           - Linux, networking and performance: interview-prep/linux-networking-performance.md
           - Python SRE automation: interview-prep/python-sre-automation.md

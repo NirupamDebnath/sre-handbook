@@ -129,6 +129,8 @@ nav:
               - Multi-cluster and stateful resilience: interview-prep/kubernetes/multi-cluster-and-stateful-resilience.md
               - Interview drills: interview-prep/kubernetes/interview-drills.md
           - Python coding: interview-prep/python-coding.md
+          - Python operations reference: interview-prep/python-operations-reference.md
+          - Large-scale Prometheus architecture: interview-prep/large-scale-prometheus-architecture.md
           - Observability: interview-prep/observability.md
           - Scenario-based questions: interview-prep/scenario-based.md
           - Leadership: interview-prep/behavioral-and-leadership.md

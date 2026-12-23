@@ -8,6 +8,10 @@ This is a reference pattern, not a universal blueprint. Confirm scale, security,
 
 _Figure: Multi-AZ EKS platform with edge routing, private worker capacity, workload services, managed dependencies and platform controls._
 
+## Deployable multi-AZ reference implementation
+
+See the [multi-AZ HA EKS implementation guide](../../architecture/eks-multi-az-high-availability.md) and the [Terraform example](https://github.com/NirupamDebnath/sre-handbook/tree/main/examples/eks-multi-az) for a deployable three-AZ VPC, private EKS API, per-AZ bootstrap node groups, Karpenter, encrypted secrets and workload-spread manifests.
+
 ## Design dimensions
 
 ### Account, VPC and cluster boundaries

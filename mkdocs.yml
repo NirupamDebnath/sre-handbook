@@ -94,6 +94,7 @@ nav:
           - Overview: system-design/index.md
           - BookMyShow high-demand ticketing: system-design/bookmyshow-ticketing.md
       - Platform engineering: platform-engineering/index.md
+      - Production EKS multi-AZ high availability: architecture/eks-multi-az-high-availability.md
   - Hands-on labs: hands-on-labs/index.md
   - Interview preparation:
       - Start here: interview-prep/index.md

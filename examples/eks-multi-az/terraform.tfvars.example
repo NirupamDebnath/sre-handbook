@@ -1,0 +1,10 @@
+cluster_name            = "reliable-eks"
+region                  = "ap-south-1"
+kubernetes_version      = "1.37"
+vpc_cidr                = "10.40.0.0/16"
+karpenter_chart_version = "1.15.3"
+tags = {
+  Owner       = "platform-engineering"
+  CostCenter  = "replace-me"
+  Environment = "production"
+}

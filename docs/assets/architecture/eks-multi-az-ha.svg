@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1120" viewBox="0 0 1700 1120" role="img" aria-labelledby="title desc">
+<title id="title">Three Availability Zone highly available Amazon EKS cluster</title>
+<desc id="desc">Single Region EKS layout with private worker and isolated control plane subnets in three zones, per-AZ NAT and baseline managed nodes, Karpenter application capacity, ingress, managed data and observability.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#61788f"/></marker></defs>
+<rect width="100%" height="100%" rx="18" fill="#f4f7fb"/>
+<style>
+.title{font:700 30px Arial,sans-serif;fill:#14243a}.sub{font:16px Arial,sans-serif;fill:#53677d}.h{font:700 18px Arial,sans-serif;fill:#18324d}.p{font:14px Arial,sans-serif;fill:#253b50}.small{font:12px Arial,sans-serif;fill:#53677d}
+.blue{fill:#eaf3ff;stroke:#4a83bd;stroke-width:2}.teal{fill:#e8f6f3;stroke:#3b998a;stroke-width:2}.gold{fill:#fff5dd;stroke:#c89b38;stroke-width:2}.purple{fill:#f2edff;stroke:#8c74c5;stroke-width:2}.dark{fill:#18324d;stroke:#18324d;stroke-width:2}.line{stroke:#61788f;stroke-width:2.5;fill:none;marker-end:url(#arr)}.dash{stroke:#8c74c5;stroke-width:2;stroke-dasharray:7 6;fill:none;marker-end:url(#arr)}
+</style>
+<text x="45" y="55" class="title">Three-AZ highly available Amazon EKS cluster</text>
+<text x="47" y="83" class="sub">Single-Region design • private worker plane • protected per-AZ bootstrap nodes • Karpenter workload capacity</text>
+<rect x="45" y="120" width="220" height="90" rx="13" class="blue"/><text x="59" y="147" class="h">Clients</text><text x="59" y="170" class="p">Web / mobile / APIs</text>
+<rect x="325" y="120" width="250" height="90" rx="13" class="blue"/><text x="339" y="147" class="h">Public edge</text><text x="339" y="170" class="p">Route 53 • CloudFront • WAF</text>
+<rect x="635" y="120" width="220" height="90" rx="13" class="blue"/><text x="649" y="147" class="h">Ingress</text><text x="649" y="170" class="p">Internet-facing ALB</text>
+<rect x="1190" y="110" width="450" height="115" rx="13" class="purple"/><text x="1204" y="137" class="h">AWS-managed EKS control plane</text><text x="1204" y="160" class="p">API server and etcd across three AZs</text><text x="1204" y="183" class="p">Private endpoint • KMS • audit/API logs</text>
+<path d="M265 165 L325 165 M575 165 L635 165" class="line"/>
+<rect x="35" y="270" width="1630" height="700" rx="20" fill="#edf3f8" stroke="#718aa3" stroke-width="2.5"/>
+<text x="65" y="307" class="h">Customer VPC — 10.40.0.0/16 • isolated control-plane /28s • private worker /19s • public /24s</text>
+<g>
+<rect x="65" y="345" width="490" height="520" rx="15" fill="#fff" stroke="#9fb2c5" stroke-width="2"/>
+<text x="83" y="380" class="h">AZ-1</text><text x="83" y="404" class="small">private subnet /19 • dedicated /28 control-plane subnet</text>
+<rect x="87" y="430" width="446" height="83" rx="13" class="teal"/><text x="101" y="457" class="h">Bootstrap compute</text><text x="101" y="480" class="p">Managed node group • 1+ on-demand controller node</text>
+<rect x="87" y="535" width="215" height="135" rx="13" class="blue"/><text x="101" y="562" class="h">Platform services</text><text x="101" y="585" class="p">Karpenter controller</text><text x="101" y="606" class="p">CoreDNS / monitoring</text><text x="101" y="627" class="p">Node repair / rollout</text>
+<rect x="318" y="535" width="215" height="135" rx="13" class="teal"/><text x="332" y="562" class="h">Application tier</text><text x="332" y="585" class="p">Stateless API replicas</text><text x="332" y="606" class="p">Topology-aware placement</text><text x="332" y="627" class="p">HPA / PDB</text>
+<rect x="87" y="700" width="446" height="105" rx="13" class="gold"/><text x="101" y="727" class="h">NAT Gateway 1</text><text x="101" y="750" class="p">Same-AZ private-subnet egress</text><text x="101" y="771" class="p">Independent route table</text>
+</g>
+<g>
+<rect x="605" y="345" width="490" height="520" rx="15" fill="#fff" stroke="#9fb2c5" stroke-width="2"/>
+<text x="623" y="380" class="h">AZ-2</text><text x="623" y="404" class="small">private subnet /19 • dedicated /28 control-plane subnet</text>
+<rect x="627" y="430" width="446" height="83" rx="13" class="teal"/><text x="641" y="457" class="h">Bootstrap compute</text><text x="641" y="480" class="p">Managed node group • 1+ on-demand controller node</text>
+<rect x="627" y="535" width="215" height="135" rx="13" class="blue"/><text x="641" y="562" class="h">Platform services</text><text x="641" y="585" class="p">Karpenter controller</text><text x="641" y="606" class="p">CoreDNS / monitoring</text><text x="641" y="627" class="p">Node repair / rollout</text>
+<rect x="858" y="535" width="215" height="135" rx="13" class="teal"/><text x="872" y="562" class="h">Application tier</text><text x="872" y="585" class="p">Stateless API replicas</text><text x="872" y="606" class="p">Topology-aware placement</text><text x="872" y="627" class="p">HPA / PDB</text>
+<rect x="627" y="700" width="446" height="105" rx="13" class="gold"/><text x="641" y="727" class="h">NAT Gateway 2</text><text x="641" y="750" class="p">Same-AZ private-subnet egress</text><text x="641" y="771" class="p">Independent route table</text>
+</g>
+<g>
+<rect x="1145" y="345" width="490" height="520" rx="15" fill="#fff" stroke="#9fb2c5" stroke-width="2"/>
+<text x="1163" y="380" class="h">AZ-3</text><text x="1163" y="404" class="small">private subnet /19 • dedicated /28 control-plane subnet</text>
+<rect x="1167" y="430" width="446" height="83" rx="13" class="teal"/><text x="1181" y="457" class="h">Bootstrap compute</text><text x="1181" y="480" class="p">Managed node group • 1+ on-demand controller node</text>
+<rect x="1167" y="535" width="215" height="135" rx="13" class="blue"/><text x="1181" y="562" class="h">Platform services</text><text x="1181" y="585" class="p">Karpenter controller</text><text x="1181" y="606" class="p">CoreDNS / monitoring</text><text x="1181" y="627" class="p">Node repair / rollout</text>
+<rect x="1398" y="535" width="215" height="135" rx="13" class="teal"/><text x="1412" y="562" class="h">Application tier</text><text x="1412" y="585" class="p">Stateless API replicas</text><text x="1412" y="606" class="p">Topology-aware placement</text><text x="1412" y="627" class="p">HPA / PDB</text>
+<rect x="1167" y="700" width="446" height="105" rx="13" class="gold"/><text x="1181" y="727" class="h">NAT Gateway 3</text><text x="1181" y="750" class="p">Same-AZ private-subnet egress</text><text x="1181" y="771" class="p">Independent route table</text>
+</g>
+<path d="M855 225 L855 345 M855 225 L310 430 M855 225 L850 430 M855 225 L1390 430" class="dash"/>
+<rect x="65" y="890" width="490" height="62" rx="13" class="dark"/><text x="79" y="917" fill="#fff" class="h">Managed data services</text><text x="79" y="938" fill="#fff" class="p">Multi-AZ database • cache • queues</text>
+<rect x="605" y="890" width="490" height="62" rx="13" class="dark"/><text x="619" y="917" fill="#fff" class="h">Platform telemetry</text><text x="619" y="938" fill="#fff" class="p">CloudWatch • Prometheus • logs • traces</text>
+<rect x="1145" y="890" width="490" height="62" rx="13" class="dark"/><text x="1159" y="917" fill="#fff" class="h">Security and recovery</text><text x="1159" y="938" fill="#fff" class="p">Pod Identity • KMS • backups • DR plan</text>
+<text x="65" y="1010" class="p">Ingress: ALB targets ready Pods across AZs</text>
+<text x="65" y="1038" class="p">Failover: workloads keep serving from two healthy AZs; Karpenter replaces lost capacity</text>
+<text x="65" y="1066" class="small">AZ survivability is a workload/capacity property: validate replica spread, PDBs, EC2 quotas, IPs and downstream limits.</text>
+</svg>

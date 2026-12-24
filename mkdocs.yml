@@ -106,6 +106,7 @@ nav:
           - Observability architecture: interview-prep/architecture/observability-architecture.md
           - CI/CD and infrastructure as code: interview-prep/delivery-and-iac.md
           - GitHub Actions authentication and EKS authorization: interview-prep/github-actions-aws-eks-authentication-authorization.md
+          - Git and GitHub commands and troubleshooting: interview-prep/git-github-commands-and-troubleshooting.md
           - Argo CD integration and troubleshooting: interview-prep/argocd-kubernetes-integration-and-troubleshooting.md
           - Incident command and postmortems: interview-prep/incident-command-and-postmortems.md
           - Linux, networking and performance: interview-prep/linux-networking-performance.md

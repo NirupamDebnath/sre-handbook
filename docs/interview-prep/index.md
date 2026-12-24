@@ -10,6 +10,7 @@ This track is tailored to senior/lead SRE interviews: architecture ownership, pr
 4. [Distributed systems and resilience](architecture/distributed-systems-resilience.md)
 5. [Observability architecture](architecture/observability-architecture.md)
 6. [Delivery and infrastructure automation](delivery-and-iac.md)
+7. [Git and GitHub commands and troubleshooting](git-github-commands-and-troubleshooting.md)
 7. [Incident command and postmortems](incident-command-and-postmortems.md)
 8. [Linux, networking and performance](linux-networking-performance.md)
 9. [Python and SRE automation](python-sre-automation.md)

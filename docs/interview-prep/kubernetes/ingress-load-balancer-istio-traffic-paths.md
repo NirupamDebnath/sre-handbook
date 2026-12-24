@@ -1,6 +1,6 @@
 # Kubernetes ingress traffic paths: load balancer to Pod, with and without Istio
 
-This guide explains the packet and request path from an AWS load balancer to an application Pod. It distinguishes AWS target types, Kubernetes Service forwarding, Istio ingress gateways, sidecars, ambient mode and eBPF dataplanes.
+This guide explains the packet and request path from an AWS load balancer to an application Pod. It distinguishes AWS target types, Kubernetes Service forwarding, Istio ingress gateways, sidecars, ambient mode and eBPF dataplanes. For an implementation walkthrough with AWS Load Balancer Controller annotations, NLB target groups, Istio Helm values, TLS and troubleshooting, see [Istio ingress gateway with AWS NLB](istio-ingress-aws-nlb.md).
 
 The diagrams are logical paths. The exact hops depend on the AWS Load Balancer Controller configuration, target type, CNI, kube-proxy replacement, protocol and mesh mode.
 

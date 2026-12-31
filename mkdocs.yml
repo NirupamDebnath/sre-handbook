@@ -99,6 +99,7 @@ nav:
   - Interview preparation:
       - Start here: interview-prep/index.md
       - Lead SRE learning track:
+          - Building SRE from scratch: first 90 days: interview-prep/first-sre-90-day-plan.md
           - Roadmap: interview-prep/lead-sre-roadmap.md
           - SRE operating model: interview-prep/sre-operating-model.md
           - EKS production architecture: interview-prep/architecture/eks-reference-architecture.md
